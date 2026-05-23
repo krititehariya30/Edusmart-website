@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 30% 6%;
+    --foreground: 240 30% 96%;
+
+    --card: 240 30% 9%;
+    --card-foreground: 240 30% 96%;
+
+    --popover: 240 30% 9%;
+    --popover-foreground: 240 30% 96%;
+
+    --primary: 251 88% 70%;
+    --primary-foreground: 240 30% 6%;
+
+    --secondary: 240 20% 16%;
+    --secondary-foreground: 240 30% 96%;
+
+    --muted: 240 20% 14%;
+    --muted-foreground: 240 10% 65%;
+
+    --accent: 192 90% 60%;
+    --accent-foreground: 240 30% 6%;
+
+    --destructive: 0 84% 65%;
+    --destructive-foreground: 240 30% 96%;
+
+    --success: 142 70% 55%;
+    --warning: 38 92% 60%;
+
+    --border: 240 20% 18%;
+    --input: 240 20% 18%;
+    --ring: 251 88% 70%;
+
+    --radius: 0.85rem;
+
+    --gradient-brand: linear-gradient(135deg, hsl(251 88% 68%), hsl(192 90% 60%));
+    --gradient-surface: linear-gradient(180deg, hsl(240 30% 9% / 0.85), hsl(240 30% 7% / 0.85));
+    --shadow-glow: 0 10px 40px -10px hsl(251 88% 68% / 0.45);
+    --shadow-card: 0 10px 30px -15px hsl(240 30% 0% / 0.6);
+  }
+  .light {
+    --background: 240 30% 98%;
+    --foreground: 240 30% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 30% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 30% 10%;
+    --primary: 251 88% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 20% 94%;
+    --secondary-foreground: 240 30% 10%;
+    --muted: 240 20% 94%;
+    --muted-foreground: 240 10% 40%;
+    --accent: 192 90% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 20% 88%;
+    --input: 240 20% 88%;
+    --ring: 251 88% 60%;
+    --gradient-surface: linear-gradient(180deg, hsl(0 0% 100% / 0.85), hsl(240 20% 98% / 0.85));
+    --shadow-card: 0 10px 30px -15px hsl(240 30% 30% / 0.15);
+  }
+}
+
+@layer utilities {
+  @keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes scale-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+  @keyframes typing-blink { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+  .animate-fade-in { animation: fade-in 0.4s ease-out; }
+  .animate-scale-in { animation: scale-in 0.3s ease-out; }
+  .typing-dot { animation: typing-blink 1.2s infinite; }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image:
+      radial-gradient(1000px 500px at 10% -10%, hsl(251 88% 25% / 0.35), transparent 60%),
+      radial-gradient(800px 400px at 100% 0%, hsl(192 90% 25% / 0.3), transparent 60%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-border;
+    background: var(--gradient-surface);
+    backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-card);
+  }
+  .gradient-text {
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .btn-brand {
+    background: var(--gradient-brand);
+    color: hsl(var(--primary-foreground));
+    @apply rounded-lg px-4 py-2 text-sm font-medium transition-transform hover:-translate-y-0.5;
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+/* markdown */
+.prose-chat p { margin: 0 0 0.5rem; line-height: 1.6; }
+.prose-chat ul, .prose-chat ol { padding-left: 1.25rem; margin: 0.25rem 0 0.75rem; }
+.prose-chat li { margin: 0.15rem 0; }
+.prose-chat code { background: hsl(var(--muted)); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.85em; }
+.prose-chat pre { background: hsl(var(--muted)); padding: 0.75rem; border-radius: 8px; overflow-x: auto; margin: 0.5rem 0; }
+.prose-chat h1, .prose-chat h2, .prose-chat h3 { font-weight: 600; margin: 0.75rem 0 0.4rem; }
+.prose-chat strong { color: hsl(var(--foreground)); }
